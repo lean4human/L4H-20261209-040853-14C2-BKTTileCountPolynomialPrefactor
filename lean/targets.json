@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-040853-14C2-BKTTileCountPolynomialPrefactor",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $d\\ge 1$, do there exist real numbers $C_d$ and $K_d>0$ and an integer $N_d\\ge 1$ such that the following inequality holds for every integer $n\\ge N_d$?\n\n$$t_{n,d}\\le K_d\\,n^{C_d}\\,3^{n^d/3}$$",
+          "title": "Benjamini–Kozma–Tzalik Conjecture 6 on a polynomial prefactor for the tile count",
+          "value": "Theorem 1 gives an upper bound of the form $3^{n^d/3+o(n^d)}$. Conjecture 6 asks whether the additive error in the logarithmic upper bound can be reduced to $O_d(\\log n)$."
+        },
+        "zh": {
+          "statement": "对每个整数 $d\\ge 1$，是否存在实数 $C_d$、$K_d>0$ 和整数 $N_d\\ge 1$，使下列不等式对每个整数 $n\\ge N_d$ 成立？\n\n$$t_{n,d}\\le K_d\\,n^{C_d}\\,3^{n^d/3}$$",
+          "title": "Benjamini–Kozma–Tzalik 猜想 6 中平移铺块计数的多项式因子",
+          "value": "定理 1 给出了形如 $3^{n^d/3+o(n^d)}$ 的上界。猜想 6 询问能否将上界取对数后所得的加性误差降为 $O_d(\\log n)$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Itai Benjamini",
+          "Gady Kozma",
+          "Elad Tzalik"
+        ],
+        "locator": "arXiv:2303.07956v2, §3, printed p. 5, Conjecture 6, first sentence (existence of an exponent). Definitions in §1, printed p. 1.",
+        "path": "README.md",
+        "prior_credit": "Itai Benjamini, Gady Kozma, and Elad Tzalik pose this conjecture in §3. Their Theorem 1 gives the leading exponential rate for each fixed dimension. The upper-bound proof in §2.2 allows a subexponential factor relative to 3^(n^d/3), which can exceed any fixed polynomial in n. The second sentence of Conjecture 6 asks whether the specific exponent d−1 works.",
+        "revision": "0c19d2193252c85a8e6650795f19b48251afe419",
+        "sha256": "e118a222821c7484ad4e15e84191646312970bd01c7d8ce2cb643350bac54aa1"
+      },
+      "state": "preparing",
+      "target_digest": "ed6a0139366bfcf31dfb42f6e8f2fa7b22c59123621bf0dc12ab4c39b96e829d"
+    }
+  }
 }
