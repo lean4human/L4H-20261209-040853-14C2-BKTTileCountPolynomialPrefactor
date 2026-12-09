@@ -24,6 +24,30 @@
           "value": "定理 1 给出了形如 $3^{n^d/3+o(n^d)}$ 的上界。猜想 6 询问能否将上界取对数后所得的加性误差降为 $O_d(\\log n)$。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one is covered. The eventual quantifier excludes n = 0. For n ≥ 1 the box is nonempty and contains singleton tiles. The tiling predicate excludes the empty subset by coverage.",
+        "correspondence": {
+          "conclusion": "For all sufficiently large n in each dimension d, t_{n,d} ≤ K_d n^{C_d} 3^{n^d/3} with K_d positive.",
+          "correspondence": "A pair (s,z) representing x corresponds bijectively to a qualifying z with s = x − z. The two expressions for the principal exponential term agree for the positive real base 3. The resulting eventual inequality is equivalent to the asserted big-O relation.",
+          "definitions": "Section 1, p. 1 defines [n]^d, v_n, t_{n,d}, and tiling by a disjoint union of translates. Lean represents [n]^d by coordinatewise inclusive integer intervals and filters its finite powerset by the unique-translate criterion.",
+          "hypotheses": "Dimension and side length are positive integers. The dimension is fixed before the threshold, exponent and multiplicative constant are chosen.",
+          "reviewer": "site-review-GEnCLC13Tn0jbY5uCGNLO7zA6ZIK-HYxVXuL2EhfmhQ",
+          "scope": "The target captures the existence of a polynomial exponent for each dimension. The second sentence specializes that exponent to d−1 and is a stronger question.",
+          "source_statement": "The number of tiles of ℤᵈ, arXiv:2303.07956v2, §3, p. 5, Conjecture 6 first sentence. The same first sentence appears in v1, §3, p. 4 (2023), and in the journal version, DOI 10.37236/14513, p. 6."
+        },
+        "dependencies": "The exact frozen Lean file elaborates on Lean 4.35.0 with Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679. The target depends on the finite powerset, finite coordinate product, integer intervals and real power definitions.",
+        "domains": "Positive natural dimensions and side lengths, integer coordinates on Fin d, arbitrary lattice translation sets, finite subsets of the box, and real constants for the asymptotic bound.",
+        "evidence": {
+          "audit_sha256": "ba7d4a62c319df9f2fdad19129e373f4c5f5c211aa19293d71fb7705c0b03fa8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0e357ac9fefbcc0cd32eee4a7df630ff9a067af1408dddea260f7b01fcbfb381"
+        },
+        "nonvacuity": "Each allowed d must admit witnesses for all n at or above a finite threshold. Singleton tiles contribute for every positive n, and the paper gives the leading exponential lower bound along multiples of three.",
+        "preparer": "site-publication-0c19d2193252c85a8e6650795f19b48251afe419",
+        "reviewer": "site-review-GEnCLC13Tn0jbY5uCGNLO7zA6ZIK-HYxVXuL2EhfmhQ",
+        "source_sha256": "e118a222821c7484ad4e15e84191646312970bd01c7d8ce2cb643350bac54aa1",
+        "target_digest": "ed6a0139366bfcf31dfb42f6e8f2fa7b22c59123621bf0dc12ab4c39b96e829d"
+      },
       "source": {
         "authors": [
           "Itai Benjamini",
@@ -36,7 +60,7 @@
         "revision": "0c19d2193252c85a8e6650795f19b48251afe419",
         "sha256": "e118a222821c7484ad4e15e84191646312970bd01c7d8ce2cb643350bac54aa1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ed6a0139366bfcf31dfb42f6e8f2fa7b22c59123621bf0dc12ab4c39b96e829d"
     }
   }
