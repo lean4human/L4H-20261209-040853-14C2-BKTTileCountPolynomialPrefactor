@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $d\\ge 1$",
+      "id": "dimension",
+      "lean_fragment": "∀ d : ℕ, 1 ≤ d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $t_{n,d}$ count the subsets $S\\subseteq[n]^d$ that tile $\\mathbb{Z}^d$ by translation.",
+      "id": "box-count",
+      "lean_fragment": "((bktBox n d).powerset.filter fun S => bktTiles S).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for which every $x\\in\\mathbb{Z}^d$ has a unique representation $x=s+z$ with $s\\in S$ and $z\\in T$.",
+      "id": "translation",
+      "lean_fragment": "∃! z, z ∈ T ∧ x - z ∈ S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "do there exist real numbers $C_d$ and $K_d>0$ and an integer $N_d\\ge 1$ such that the following inequality holds for every integer $n\\ge N_d$?",
+      "id": "eventual-bound",
+      "lean_fragment": "∃ C K : ℝ, 0 < K ∧ ∃ N : ℕ, 1 ≤ N ∧\n      ∀ n : ℕ, N ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$t_{n,d}\\le K_d\\,n^{C_d}\\,3^{n^d/3}$$",
+      "id": "factor",
+      "lean_fragment": "K * (n : ℝ) ^ C * (3 : ℝ) ^ (((n : ℝ) ^ d) / 3)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0c19d2193252c85a8e6650795f19b48251afe419",
+  "reading": {
+    "en": {
+      "contribution": "The target counts distinct subsets of [n]^d that tile the whole lattice by disjoint translates and asks for an eventual upper bound with a dimension-dependent exponent and multiplicative constant. The next sentence asks whether the particular exponent d−1 works.",
+      "credit": "Itai Benjamini, Gady Kozma, and Elad Tzalik proposed Conjecture 6 in arXiv:2303.07956v1, §3, p. 4 (14 March 2023). The registered first sentence and its definitions are in arXiv:2303.07956v2, §3, p. 5 and §1, p. 1 (July 2026). The journal version is Electronic Journal of Combinatorics 33(3), P3.28, DOI 10.37236/14513, Conjecture 6 on p. 6. The three authors also proved Theorem 1.",
+      "motivation": "Theorem 1 of The number of tiles of ℤᵈ determines the leading exponential growth rate of the tile count in integer boxes. The first sentence of Conjecture 6 asks for a polynomial prefactor, corresponding to an additive O_d(log n) error in the logarithmic upper bound.",
+      "statement": "For every integer $d\\ge 1$, do there exist real numbers $C_d$ and $K_d>0$ and an integer $N_d\\ge 1$ such that the following inequality holds for every integer $n\\ge N_d$?\n\n$$t_{n,d}\\le K_d\\,n^{C_d}\\,3^{n^d/3}$$",
+      "title": "Benjamini–Kozma–Tzalik Conjecture 6 on a polynomial prefactor for the tile count"
+    },
+    "zh": {
+      "contribution": "目标统计整数方盒内能以互不相交的平移铺满整格点空间的各个子集，询问是否有一个最终成立的上界，其中指数和乘法常数都可依赖于维数。紧接的一问询问指数能否取 d−1。",
+      "credit": "Itai Benjamini、Gady Kozma 和 Elad Tzalik 的 arXiv:2303.07956v1（2023 年 3 月 14 日）第 3 节第 4 页已提出猜想 6。本题固定引用 2026 年 7 月的 arXiv:2303.07956v2，题句见第 3 节第 5 页，定义见第 1 节第 1 页。期刊版载于 Electronic Journal of Combinatorics 33(3), P3.28，DOI 10.37236/14513，猜想 6 见第 6 页。定理 1 也由三位作者证明。",
+      "motivation": "原论文定理 1 确定了整数方盒中平移铺块计数的主指数增长率。猜想 6 第一问要求多项式前因子，对应于上界取对数后只有 O_d(log n) 的加性误差。",
+      "statement": "对每个整数 $d\\ge 1$，是否存在实数 $C_d$、$K_d>0$ 和整数 $N_d\\ge 1$，使下列不等式对每个整数 $n\\ge N_d$ 成立？\n\n$$t_{n,d}\\le K_d\\,n^{C_d}\\,3^{n^d/3}$$",
+      "title": "Benjamini–Kozma–Tzalik 猜想 6 中平移铺块计数的多项式因子"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-040853-14C2-BKTTileCountPolynomialPrefactor",
+  "review_scope": {
+    "boundary_cases": "Dimension one is covered. The eventual quantifier excludes n = 0. For n ≥ 1 the box is nonempty and contains singleton tiles. The tiling predicate excludes the empty subset by coverage.",
+    "correspondence": {
+      "conclusion": "For all sufficiently large n in each dimension d, t_{n,d} ≤ K_d n^{C_d} 3^{n^d/3} with K_d positive.",
+      "correspondence": "A pair (s,z) representing x corresponds bijectively to a qualifying z with s = x − z. The two expressions for the principal exponential term agree for the positive real base 3. The resulting eventual inequality is equivalent to the asserted big-O relation.",
+      "definitions": "Section 1, p. 1 defines [n]^d, v_n, t_{n,d}, and tiling by a disjoint union of translates. Lean represents [n]^d by coordinatewise inclusive integer intervals and filters its finite powerset by the unique-translate criterion.",
+      "hypotheses": "Dimension and side length are positive integers. The dimension is fixed before the threshold, exponent and multiplicative constant are chosen.",
+      "reviewer": "site-review-GEnCLC13Tn0jbY5uCGNLO7zA6ZIK-HYxVXuL2EhfmhQ",
+      "scope": "The target captures the existence of a polynomial exponent for each dimension. The second sentence specializes that exponent to d−1 and is a stronger question.",
+      "source_statement": "The number of tiles of ℤᵈ, arXiv:2303.07956v2, §3, p. 5, Conjecture 6 first sentence. The same first sentence appears in v1, §3, p. 4 (2023), and in the journal version, DOI 10.37236/14513, p. 6."
+    },
+    "dependencies": "The exact frozen Lean file elaborates on Lean 4.35.0 with Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679. The target depends on the finite powerset, finite coordinate product, integer intervals and real power definitions.",
+    "domains": "Positive natural dimensions and side lengths, integer coordinates on Fin d, arbitrary lattice translation sets, finite subsets of the box, and real constants for the asymptotic bound.",
+    "nonvacuity": "Each allowed d must admit witnesses for all n at or above a finite threshold. Singleton tiles contribute for every positive n, and the paper gives the leading exponential lower bound along multiples of three.",
+    "preparer": "site-publication-0c19d2193252c85a8e6650795f19b48251afe419",
+    "reviewer": "site-review-GEnCLC13Tn0jbY5uCGNLO7zA6ZIK-HYxVXuL2EhfmhQ",
+    "source_sha256": "e118a222821c7484ad4e15e84191646312970bd01c7d8ce2cb643350bac54aa1",
+    "target_digest": "ed6a0139366bfcf31dfb42f6e8f2fa7b22c59123621bf0dc12ab4c39b96e829d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Itai Benjamini",
+      "Gady Kozma",
+      "Elad Tzalik"
+    ],
+    "locator": "arXiv:2303.07956v2, §3, printed p. 5, Conjecture 6, first sentence (existence of an exponent). Definitions in §1, printed p. 1.",
+    "path": "README.md",
+    "prior_credit": "Itai Benjamini, Gady Kozma, and Elad Tzalik pose this conjecture in §3. Their Theorem 1 gives the leading exponential rate for each fixed dimension. The upper-bound proof in §2.2 allows a subexponential factor relative to 3^(n^d/3), which can exceed any fixed polynomial in n. The second sentence of Conjecture 6 asks whether the specific exponent d−1 works.",
+    "revision": "0c19d2193252c85a8e6650795f19b48251afe419",
+    "sha256": "e118a222821c7484ad4e15e84191646312970bd01c7d8ce2cb643350bac54aa1"
+  },
+  "source_digest": "e118a222821c7484ad4e15e84191646312970bd01c7d8ce2cb643350bac54aa1",
+  "sources": {
+    "README.md": {
+      "sha256": "e118a222821c7484ad4e15e84191646312970bd01c7d8ce2cb643350bac54aa1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.Data.Finset.Powerset\nimport Mathlib.Data.Fintype.Pi\nimport Mathlib.Data.Int.Interval\n\nabbrev BKTLattice (d : ℕ) := Fin d → ℤ\n\n/-- The integer box whose coordinates run from 1 through n. -/\ndef bktBox (n d : ℕ) : Finset (BKTLattice d) :=\n  Fintype.piFinset (fun _ : Fin d => Finset.Icc (1 : ℤ) (n : ℤ))\n\n/-- Each lattice point belongs to a unique translate of S indexed by T. -/\ndef bktTiles {d : ℕ} (S : Finset (BKTLattice d)) : Prop :=\n  ∃ T : Set (BKTLattice d), ∀ x : BKTLattice d,\n    ∃! z, z ∈ T ∧ x - z ∈ S\n\n/-- The number of subsets of the box that tile the whole lattice. -/\nnoncomputable def bktTileCount (n d : ℕ) : ℕ := by\n  classical\n  exact ((bktBox n d).powerset.filter fun S => bktTiles S).card\n\n/-- Benjamini, Kozma and Tzalik, Conjecture 6, existence of the exponent. -/\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 1 ≤ d →\n    ∃ C K : ℝ, 0 < K ∧ ∃ N : ℕ, 1 ≤ N ∧\n      ∀ n : ℕ, N ≤ n →\n        (bktTileCount n d : ℝ) ≤\n          K * (n : ℝ) ^ C * (3 : ℝ) ^ (((n : ℝ) ^ d) / 3)\n",
+    "state": "preparing",
+    "target_digest": "ed6a0139366bfcf31dfb42f6e8f2fa7b22c59123621bf0dc12ab4c39b96e829d"
+  },
+  "target_id": "proposition"
+}

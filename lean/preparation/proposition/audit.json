@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one is included. Dimension zero is excluded by the stated hypothesis.",
+      "clause": "dimension",
+      "conclusion": "The same eventual bound is required for each fixed d.",
+      "definitions": "Positive integer dimensions are represented by natural numbers with the hypothesis 1 ≤ d.",
+      "dependencies": "The dimension indexes the coordinate type Fin d and the natural exponent in n^d.",
+      "hypotheses": "The original problem works in positive dimensions as in Section 1.",
+      "nonvacuity": "Positive-dimensional lattices exist, and the requirement covers arbitrarily large dimensions.",
+      "quantifiers": "The dimension is universally quantified outside the three witnesses.",
+      "scope_and_credit": "Theorem 1 and Conjecture 6 of the three authors use one fixed dimension at a time.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the only qualifying subset is the singleton. The empty subset cannot cover the lattice.",
+      "clause": "box-count",
+      "conclusion": "The resulting natural number is t_{n,d}.",
+      "definitions": "Fintype.piFinset of Finset.Icc from 1 to n gives exactly the integer box. The powerset filter takes the cardinality of distinct tiling subsets.",
+      "dependencies": "The construction uses the finite box, the tiling predicate, and classical decidability for filtering.",
+      "hypotheses": "The asymptotic statement only evaluates the count for n ≥ 1.",
+      "nonvacuity": "Every singleton is a tile by taking all translations, so nonempty boxes have positive count.",
+      "quantifiers": "The count ranges over all subsets of the fixed box at each n and d.",
+      "scope_and_credit": "Section 1 defines the box and t_{n,d} by counting tiled subsets once each.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The carrier contains zero in every dimension considered. An empty tile or translation set cannot meet coverage.",
+      "clause": "translation",
+      "conclusion": "Each x lies in exactly one translate indexed by T, which is equivalent to a disjoint covering of the whole lattice.",
+      "definitions": "For fixed x and z, the associated tile point is determined by s = x − z. This gives a bijection between eligible z and representations.",
+      "dependencies": "Addition and subtraction on Fin d → ℤ are pointwise. Membership in S is finset membership.",
+      "hypotheses": "The tile is a finite subset of the box. The translation set is an arbitrary subset of the whole lattice.",
+      "nonvacuity": "For a singleton tile and all translations, precisely one z works at each x.",
+      "quantifiers": "There exists a translation set T such that for every lattice point x there exists exactly one eligible z.",
+      "scope_and_credit": "The predicate is the disjoint-union definition in Section 1 of the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The threshold can always be enlarged to at least one. For n ≥ 1 a real exponent may be rounded up to a nonnegative integer exponent when interpreting polynomial growth.",
+      "clause": "eventual-bound",
+      "conclusion": "The inequality must hold at every integer n ≥ N with the same witnesses.",
+      "definitions": "C is the real polynomial exponent. K is the positive real multiplicative constant in the big-O estimate. N is the positive natural threshold.",
+      "dependencies": "The big-O bound is equivalent to the displayed eventual inequality because the tile count is nonnegative and the comparison function is positive for n ≥ 1.",
+      "hypotheses": "Only n ≥ N is required, with N ≥ 1.",
+      "nonvacuity": "Every threshold leaves arbitrarily large eligible n, and every witness is a fixed finite number for the selected d.",
+      "quantifiers": "For each d, choose C, K and N before universally quantifying n.",
+      "scope_and_credit": "This clause belongs to the first sentence of Conjecture 6. The next sentence separately proposes C(d) = d−1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The root expression does not require n^d to be divisible by 3. In dimension one the principal factor is 3^{n/3}.",
+      "clause": "factor",
+      "conclusion": "The Lean upper bound is K n^C times 3^{n^d/3}, equal to K n^C times (3^{1/3})^{v_n} for v_n = n^d.",
+      "definitions": "The outer power of 3 and the factor n^C are real powers. The inner n^d uses the natural exponent d.",
+      "dependencies": "The positive-base laws for real powers identify the written and formal exponential factors. The natural count is coerced to ℝ for comparison.",
+      "hypotheses": "The bases are positive on the required domain n ≥ 1.",
+      "nonvacuity": "The lower bound construction for 3 dividing n produces at least the principal exponential factor, so the quantitative refinement is substantive.",
+      "quantifiers": "The bound uses the same exponent and constant for every n past the threshold in each d.",
+      "scope_and_credit": "Theorem 1 gives an o(n^d) additive error in the logarithmic upper bound. The first sentence of Conjecture 6 asks for O_d(log n).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0e357ac9fefbcc0cd32eee4a7df630ff9a067af1408dddea260f7b01fcbfb381",
+  "repository": "lean4human/L4H-20261209-040853-14C2-BKTTileCountPolynomialPrefactor",
+  "reviewer_operation": "site-review-GEnCLC13Tn0jbY5uCGNLO7zA6ZIK-HYxVXuL2EhfmhQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five anchors cover the positive dimension, the box and count, the disjoint translational covering, all eventual big-O witnesses, and the exact exponential scale. The paper places the existence assertion in the first sentence of Conjecture 6 and the exponent d−1 in the second. Theorem 1 and the rest of the conclusions supply related results and separate questions.",
+  "source_digest": "e118a222821c7484ad4e15e84191646312970bd01c7d8ce2cb643350bac54aa1",
+  "target_id": "proposition"
+}
